@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yogendra Lanka -- LinkedIn Rebuild Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0B0F1A; --ink2:#1E2535;
+  --blue:#1A4FD6; --blue-mid:#2563EB; --blue-light:#3B82F6;
+  --blue-pale:#EFF6FF; --blue-pale2:#DBEAFE;
+  --slate:#64748B; --slate-light:#94A3B8; --rule:#E2E8F0;
+  --bg:#F8FAFD; --white:#FFFFFF;
+  --red-bg:#FEF2F2; --red:#991B1B; --red-mid:#DC2626;
+  --green-bg:#F0FDF4; --green:#166534; --green-mid:#16A34A;
+  --amber-bg:#FFFBEB; --amber:#92400E; --amber-mid:#D97706;
+  --serif:'DM Serif Display',Georgia,serif; --sans:'DM Sans',system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:14px;line-height:1.65;}
+.container{max-width:900px;margin:0 auto;padding:0 40px 100px;}
+/* COVER */
+.cover{background:var(--ink);color:white;padding:72px 64px 56px;position:relative;overflow:hidden;min-height:320px;}
+.cover::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 80% 50%,rgba(37,99,235,0.22) 0%,transparent 65%),
+              radial-gradient(ellipse at 15% 80%,rgba(26,79,214,0.12) 0%,transparent 50%);
+  pointer-events:none;}
+.cover-inner{position:relative;z-index:1;}
+.cover-kicker{font-size:10px;font-weight:700;letter-spacing:.18em;color:var(--blue-light);text-transform:uppercase;margin-bottom:18px;}
+.cover-name{font-family:var(--serif);font-size:52px;line-height:1.06;color:white;margin-bottom:16px;}
+.cover-positioning{font-size:16px;color:rgba(255,255,255,0.58);font-weight:300;line-height:1.7;margin-bottom:40px;max-width:580px;}
+.cover-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:52px;}
+.chip{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);color:rgba(255,255,255,0.82);padding:5px 16px;border-radius:100px;font-size:11.5px;font-weight:500;}
+.chip.primary{background:var(--blue-mid);border-color:var(--blue-mid);color:white;}
+.cover-meta{font-size:11px;color:rgba(255,255,255,0.3);letter-spacing:.04em;}
+/* SECTIONS */
+.section{padding:64px 0 0;}
+.section-num{font-size:10px;font-weight:700;letter-spacing:.16em;color:var(--blue-mid);text-transform:uppercase;margin-bottom:6px;}
+.section-title{font-family:var(--serif);font-size:32px;color:var(--ink);margin-bottom:8px;}
+.rule{height:1px;background:var(--rule);margin:20px 0 28px;}
+/* CARDS */
+.card{background:var(--white);border:1px solid var(--rule);border-radius:8px;padding:22px 26px;margin-bottom:16px;}
+.card-accent{border-left:3px solid var(--blue-mid);}
+.card-title{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:4px;}
+.card-sub{font-size:12px;color:var(--slate);margin-bottom:12px;}
+.card-label{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-mid);margin-bottom:8px;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:16px;}
+/* COPY BLOCKS */
+.copy-block{background:var(--blue-pale);border-left:3px solid var(--blue-mid);border-radius:0 6px 6px 0;padding:18px 22px;font-size:13px;line-height:1.75;white-space:pre-wrap;margin-bottom:12px;color:var(--ink2);}
+.copy-label{font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-mid);margin-bottom:8px;}
+/* CALLOUTS */
+.callout{border-radius:8px;padding:14px 18px;margin-bottom:14px;font-size:13px;line-height:1.65;}
+.callout.green{background:var(--green-bg);border-left:3px solid var(--green-mid);color:var(--green);}
+.callout.amber{background:var(--amber-bg);border-left:3px solid var(--amber-mid);color:var(--amber);}
+.callout.red{background:var(--red-bg);border-left:3px solid var(--red-mid);color:var(--red);}
+.callout.blue{background:var(--blue-pale);border-left:3px solid var(--blue-mid);color:var(--ink2);}
+/* SCORES */
+.score-row{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.score-label{font-size:13px;color:var(--ink2);flex:1;}
+.score-bar-wrap{width:140px;height:6px;background:var(--rule);border-radius:3px;overflow:hidden;}
+.score-bar{height:100%;border-radius:3px;}
+.score-bad{background:var(--red-mid);} .score-mid{background:var(--amber-mid);} .score-ok{background:var(--blue-mid);}
+.score-val{font-size:13px;font-weight:600;width:40px;text-align:right;}
+/* SKILLS */
+.skill-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;}
+.skill-pill{padding:5px 14px;border-radius:100px;font-size:12px;font-weight:500;}
+.skill-pill.top{background:var(--blue-mid);color:white;font-size:13px;padding:7px 18px;}
+.skill-pill.regular{background:var(--blue-pale2);color:var(--blue);border:1px solid var(--blue-pale);}
+.skill-group-label{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--slate);margin:16px 0 10px;}
+/* HEADLINES */
+.headline-before{background:var(--red-bg);border:1px solid #FECACA;border-radius:8px;padding:14px 18px;font-size:13px;color:var(--red);margin-bottom:6px;}
+.headline-after{background:var(--green-bg);border:1px solid #BBF7D0;border-radius:8px;padding:14px 18px;font-size:13px;color:var(--green);margin-bottom:6px;font-weight:600;}
+/* POSTS */
+.post-carousel{position:relative;}
+.post-slide{display:none;}
+.post-slide.active{display:block;}
+.post-card{background:white;border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin-bottom:16px;}
+.post-header{background:var(--bg);padding:14px 20px;border-bottom:1px solid var(--rule);display:flex;align-items:center;gap:12px;}
+.post-avatar{width:42px;height:42px;border-radius:50%;background:var(--blue-mid);color:white;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.post-name{font-size:13px;font-weight:600;color:var(--ink);}
+.post-tagline{font-size:11.5px;color:var(--slate);margin-top:1px;}
+.post-day-pill{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue-mid);background:var(--blue-pale2);border-radius:100px;padding:4px 12px;margin-left:auto;white-space:nowrap;}
+.post-body{padding:20px 22px;font-size:13px;line-height:1.85;color:var(--ink2);white-space:pre-wrap;}
+.post-footer{padding:12px 20px;border-top:1px solid var(--rule);display:flex;justify-content:flex-end;background:var(--bg);}
+.copy-btn{font-size:11.5px;font-weight:600;color:var(--blue-mid);background:white;border:1px solid var(--blue-pale);border-radius:6px;padding:6px 14px;cursor:pointer;letter-spacing:.02em;transition:background .15s;}
+.copy-btn:hover{background:var(--blue-pale2);}
+.copy-btn.copied{color:var(--green);border-color:var(--green-mid);background:var(--green-bg);}
+.post-nav{display:flex;align-items:center;justify-content:space-between;margin-top:4px;}
+.post-nav-btn{font-size:12px;font-weight:600;color:var(--blue-mid);background:white;border:1px solid var(--rule);border-radius:6px;padding:7px 18px;cursor:pointer;transition:background .15s;}
+.post-nav-btn:hover{background:var(--blue-pale);}
+.post-nav-btn:disabled{color:var(--slate-light);border-color:var(--rule);cursor:not-allowed;background:white;}
+.post-dots{display:flex;gap:6px;align-items:center;}
+.post-dot{width:7px;height:7px;border-radius:50%;background:var(--rule);transition:background .2s;}
+.post-dot.active{background:var(--blue-mid);}
+/* COMPANIES */
+.company-card{background:white;border:1px solid var(--rule);border-radius:8px;padding:20px 24px;margin-bottom:14px;}
+.company-name{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:2px;}
+.company-type{font-size:12px;color:var(--slate);margin-bottom:12px;}
+.company-roles{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;}
+.company-role-tag{background:var(--blue-pale2);color:var(--blue);border-radius:4px;padding:3px 10px;font-size:11.5px;font-weight:500;}
+.company-find{font-size:12px;color:var(--slate);}
+/* CHECKLIST */
+.checklist-group{margin-bottom:24px;}
+.checklist-group-label{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-mid);margin-bottom:12px;}
+.checklist-item{display:flex;align-items:flex-start;gap:12px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:13px;color:var(--ink2);line-height:1.55;}
+.checklist-item:last-child{border-bottom:none;}
+.check-box{width:17px;height:17px;border:2px solid var(--rule);border-radius:4px;flex-shrink:0;margin-top:1px;}
+/* LISTS */
+ul.play-list{padding-left:20px;margin:10px 0;}
+ul.play-list li{font-size:13px;line-height:1.65;margin-bottom:6px;color:var(--ink2);}
+.tools-line{font-size:12px;color:var(--slate);font-style:italic;margin-top:12px;padding-top:10px;border-top:1px solid var(--rule);}
+/* RECS */
+.rec-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+<div class="cover-inner">
+  <div class="cover-kicker">Ark Abroad &middot; LinkedIn Rebuild Playbook &middot; 2026</div>
+  <div class="cover-name">Yogendra Lanka</div>
+  <div class="cover-positioning">A business analyst with enterprise B2C operations experience, an Australian Master of Business Analytics, and a record of resolving critical data failures no one else could document.</div>
+  <div class="cover-chips">
+    <span class="chip primary">Business Analyst</span>
+    <span class="chip primary">Data Analyst</span>
+    <span class="chip">Finance &amp; Insurtech</span>
+    <span class="chip">485 Visa &middot; Full Work Rights</span>
+    <span class="chip">Melbourne, VIC</span>
+  </div>
+  <div class="cover-meta">Prepared &middot; July 2026 &middot; Confidential &middot; Ark Abroad</div>
+</div>
+</div>
+
+<div class="container">
+
+<!-- SECTION 01 -->
+<div class="section">
+  <div class="section-num">01</div>
+  <div class="section-title">Where You Are Right Now</div>
+  <div class="rule"></div>
+  <div class="three-col">
+    <div class="card">
+      <div class="card-label">Profile Scorecard</div>
+      <div class="score-row"><span class="score-label">Headline</span>
+      <div class="score-bar-wrap"><div class="score-bar score-bad" style="width:14%"></div></div>
+      <span class="score-val">2/10</span></div><div class="score-row"><span class="score-label">About section</span>
+      <div class="score-bar-wrap"><div class="score-bar score-bad" style="width:14%"></div></div>
+      <span class="score-val">2/10</span></div><div class="score-row"><span class="score-label">Experience</span>
+      <div class="score-bar-wrap"><div class="score-bar score-mid" style="width:28%"></div></div>
+      <span class="score-val">4/10</span></div><div class="score-row"><span class="score-label">Skills section</span>
+      <div class="score-bar-wrap"><div class="score-bar score-bad" style="width:14%"></div></div>
+      <span class="score-val">2/10</span></div><div class="score-row"><span class="score-label">Visibility / SSI</span>
+      <div class="score-bar-wrap"><div class="score-bar score-bad" style="width:7%"></div></div>
+      <span class="score-val">1/10</span></div>
+    </div>
+    <div class="card">
+      <div class="card-label">What Is Costing You Interviews</div>
+      <ul class="play-list"><li>About opens with banned generic filler, invisible to recruiters</li><li>Top skills: Communication, Microsoft Office, Leadership, wrong for BA ATS</li><li>Most recent role still showing PolicyBazaar (ended 2022), gap unaddressed</li><li>No measurable outputs or proof points visible anywhere on profile</li><li>48-hour data recovery story, your strongest asset, not on LinkedIn</li><li>MBA end date shows 2024 on LinkedIn, resume says 2025</li><li>IIMBx Data Analytics cert absent from LinkedIn</li></ul>
+    </div>
+    <div class="card">
+      <div class="card-label">What Is Working</div>
+      <ul class="play-list"><li>3.5 years BA experience at a large-scale B2C insurtech platform</li><li>Local Australian master's degree, Victoria University Melbourne</li><li>Specific, high-stakes proof point: 48-hour integration recovery</li><li>Multilingual across English, Telugu, and Hindi</li><li>Finance and operations domain knowledge across both sides of insurer relationships</li></ul>
+    </div>
+  </div>
+  <div class="callout blue">The profile presents a generic BA, not the specific one who fixed an undocumented system failure in 48 hours.</div>
+</div>
+
+<!-- SECTION 02 -->
+<div class="section">
+  <div class="section-num">02</div>
+  <div class="section-title">Profile Foundations</div>
+  <div class="rule"></div>
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">Profile Photo</div>
+      <ul class="play-list">
+        <li>Plain, uncluttered background, light grey or white</li>
+        <li>Face fills 60-70% of the frame, chest-up shot</li>
+        <li>Business casual shirt, natural front lighting, 800x800px</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">Banner</div>
+      <ul class="play-list">
+        <li>Build in Canva, dark background, 1584x396px</li>
+        <li>Three lines: your name, Business Analyst, Victoria University Melbourne</li>
+      </ul>
+      <div class="copy-label">Banner Text</div>
+      <div class="copy-block">Yogendra Lanka | Business Analyst | Master of Business Analytics, Victoria University | Melbourne | Full Work Rights</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Custom URL</div>
+      <div class="card-sub">Current: linkedin.com/in/yogendra-ram-pratap</div>
+      <p style="font-size:13px;color:var(--ink2);">Change to: <strong>linkedin.com/in/yogendra-lanka</strong> or <strong>linkedin.com/in/yogendra-lanka-ba</strong>. Settings Edit public profile &amp; URL.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Open to Work</div>
+      <ul class="play-list">
+        <li>Set to <strong>Recruiters Only</strong> (not All Members)</li>
+        <li>Location: Melbourne, VIC. On-site and Hybrid.</li>
+        <li>Start date: Immediately</li>
+        <li>Add these six titles:</li>
+      </ul>
+      <ul class="play-list"><li>Business Analyst</li><li>Data Analyst</li><li>Business Intelligence Analyst</li><li>Operations Analyst</li><li>Reporting Analyst</li><li>Systems Analyst</li></ul>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 03 -->
+<div class="section">
+  <div class="section-num">03</div>
+  <div class="section-title">Headline</div>
+  <div class="rule"></div>
+  <div class="callout red">Current headline: "Business Analyst at PolicyBazaar.com" -- this role ended in 2022. It tells a Melbourne recruiter nothing about your Masters, your local credential, your tools, or your work rights.</div>
+  <div class="copy-label">Primary -- Copy This</div>
+  <div class="headline-after">Business Analyst | Data Analyst | Master of Business Analytics (Victoria University) | Excel, SQL, Process Mapping | Melbourne, Full Work Rights</div>
+  <p style="font-size:12px;color:var(--slate);margin-bottom:20px;">Role first, then local degree, then tools, then location and work rights. Gives ATS, recruiter search, and human readers exactly what they need in one pass.</p>
+  <div class="copy-label">Alternate -- Leads With Domain Experience</div>
+  <div class="headline-after">Operations BA with Finance and Insurtech Experience | Master of Business Analytics, Victoria Uni | Excel, SQL | Melbourne, 485 Full Work Rights</div>
+  <p style="font-size:12px;color:var(--slate);">Use if you're targeting roles in financial services or insurance specifically. The domain angle lands faster with a hiring manager who needs someone who already understands the sector.</p>
+</div>
+
+<!-- SECTION 04 -->
+<div class="section">
+  <div class="section-num">04</div>
+  <div class="section-title">About Section</div>
+  <div class="rule"></div>
+  <div class="callout amber">Current About: "Experienced Business Analyst with a demonstrated history..." This is precisely the opener that gets skipped. Every recruiter has read it a hundred times. The version below is built from what actually happened in your work.</div>
+  <div class="copy-label">Paste Into LinkedIn -- About</div>
+  <div class="copy-block">The data was gone and nobody knew how it had worked.
+
+That was my introduction to what business analysis actually means under pressure. An insurer integration had broken, policies were disappearing from records, and I spent 48 hours working backwards through the system until it was live again. The job was never just the report.
+
+I spent three and a half years as a BA at one of India's largest B2C insurance platforms, working across product, finance, underwriting, and the sales floor. My work sat in the middle: requirements from underwriters on one side, briefing sales and banking contacts on the other, and reconciliation reporting to close the gap between what was agreed and what was happening.
+
+I have since completed my Master of Business Analytics at Victoria University in Melbourne.
+
+What I bring:
+Excel and SQL applied to real operational reporting, EOD dashboards, financial reconciliation, and trend analysis
+Experience translating requirements between technical and commercial stakeholders, both directions
+The ability to step into an undocumented process and work backwards from the system
+Bilingual in English and Hindi, Telugu as a native language
+
+Looking for Business Analyst or Data Analyst roles in Melbourne. Graduate 485 visa, full work rights.
+lyrampratap29@gmail.com  |  0433 478 984</div>
+</div>
+
+<!-- SECTION 05 -->
+<div class="section">
+  <div class="section-num">05</div>
+  <div class="section-title">Experience</div>
+  <div class="rule"></div>
+
+  <div class="card card-accent">
+    <div class="card-title">Business Analyst</div>
+    <div class="card-sub">PolicyBazaar &middot; Apr 2019 -- Jul 2022 &middot; Gurgaon, India</div>
+    <p style="font-size:12px;color:var(--slate);margin-bottom:14px;">One of India's largest online insurance marketplaces, connecting millions of B2C customers with life, health, and motor insurers across the country.</p>
+    <ul class="play-list">
+      <li>Built daily EOD reports tracking insurer performance across billing, renewals, and commission reconciliation using Excel</li>
+      <li>Resolved a critical data integration failure within 48 hours, restoring insurer system connectivity with no prior documentation to work from</li>
+      <li>Gathered and documented business requirements across underwriting, sales, and banking teams to close cross-functional process gaps</li>
+      <li>Produced trend analysis on customer acceptance rates across multiple insurer portfolios, presented directly to senior management</li>
+    </ul>
+    <div class="tools-line">Excel, SQL, Business Requirements Documentation, Financial Reconciliation, Stakeholder Management</div>
+  </div>
+
+  <div class="callout amber">Your profile currently shows PolicyBazaar as the most recent role, which ended in 2022. Add a current entry for the casual role you have now. It does not need to be formal or elaborate. One line naming the employer and role, a context sentence about earning while completing the MBA, and a bullet or two on the work is enough. This closes the three-year gap before any recruiter notices it first.</div>
+
+  <div class="card" style="border-left:3px solid var(--amber-mid);">
+    <div class="card-label" style="color:var(--amber-mid);">Add This Entry: Current Role</div>
+    <div class="card-title">[Your Job Title, e.g. Customer Service Officer / Retail Assistant]</div>
+    <div class="card-sub">[Employer] &middot; 2022 -- Present &middot; Melbourne, VIC</div>
+    <p style="font-size:13px;color:var(--ink2);margin-bottom:10px;">Income-earning role taken while completing the Master of Business Analytics at Victoria University in Melbourne.</p>
+    <ul class="play-list">
+      <li>Add one or two bullets describing the operational work you do</li>
+    </ul>
+  </div>
+
+  <div class="card card-accent">
+    <div class="card-title">Intern</div>
+    <div class="card-sub">Panalpina World Transport &middot; Apr 2018 -- Jun 2018 &middot; Bangalore, India</div>
+    <p style="font-size:12px;color:var(--slate);margin-bottom:14px;">One of the world's largest freight forwarding and logistics companies, operating across ocean and air freight globally.</p>
+    <ul class="play-list">
+      <li>Prepared freight documentation and customer quotes across ocean and air shipping lanes</li>
+      <li>Gained hands-on exposure to international supply chain workflows and end-to-end logistics coordination</li>
+    </ul>
+    <div class="tools-line">Freight Documentation, Customer Quoting, Supply Chain Operations</div>
+  </div>
+</div>
+
+<!-- SECTION 06 -->
+<div class="section">
+  <div class="section-num">06</div>
+  <div class="section-title">Education and Certifications</div>
+  <div class="rule"></div>
+  <div class="card card-accent">
+    <div class="card-title">Master of Business Analytics</div>
+    <div class="card-sub">Victoria University &middot; Melbourne, VIC &middot; Feb 2023 -- Nov 2025</div>
+    <p style="font-size:13px;color:var(--ink2);">Completed in Melbourne, covering data analysis, business intelligence, statistical modelling, and applied analytics for operational environments. This is your primary local credential and should be the first thing anyone notices after your headline.</p>
+    <div class="callout amber" style="margin-top:12px;">LinkedIn currently shows Nov 2024 as the end date. Correct this to Nov 2025 to match your resume.</div>
+  </div>
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">PGDM in Management</div>
+      <div class="card-sub">IILM Graduate School of Management &middot; India &middot; Jul 2017 -- Apr 2019</div>
+      <p style="font-size:13px;color:var(--ink2);">Focused in Marketing and Operations. Covers the business fundamentals behind four years of BA work at PolicyBazaar.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Advanced Certificate in Data Analytics</div>
+      <div class="card-sub">IIMBx Online &middot; Nov 2018 -- Apr 2019</div>
+      <p style="font-size:13px;color:var(--ink2);">IIM Bangalore-backed online certificate in data analytics. Add this to your LinkedIn certifications section, it is currently missing from the profile.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 07 -->
+<div class="section">
+  <div class="section-num">07</div>
+  <div class="section-title">Skills</div>
+  <div class="rule"></div>
+  <div class="copy-label">Pin These Five, In This Order</div>
+  <div class="skill-pills">
+    <span class="skill-pill top">Business Analysis</span>
+    <span class="skill-pill top">SQL</span>
+    <span class="skill-pill top">Data Analysis &amp; Reporting</span>
+    <span class="skill-pill top">Microsoft Excel</span>
+    <span class="skill-pill top">Process Mapping</span>
+  </div>
+  <div class="callout amber">Current top skills: Communication, Microsoft Office, Leadership. These are invisible in a recruiter's BA or data analyst search. Replace them immediately.</div>
+  <div class="skill-group-label">Technical</div>
+  <div class="skill-pills">
+    <span class="skill-pill regular">SQL</span>
+    <span class="skill-pill regular">Microsoft Excel</span>
+    <span class="skill-pill regular">Python (Basic)</span>
+    <span class="skill-pill regular">R (Basic)</span>
+    <span class="skill-pill regular">Dashboard Reporting</span>
+    <span class="skill-pill regular">Data Visualisation</span>
+  </div>
+  <div class="skill-group-label">Domain</div>
+  <div class="skill-pills">
+    <span class="skill-pill regular">Business Analysis</span>
+    <span class="skill-pill regular">Financial Reconciliation</span>
+    <span class="skill-pill regular">Insurance Operations</span>
+    <span class="skill-pill regular">B2C Operations</span>
+    <span class="skill-pill regular">Customer Operations</span>
+    <span class="skill-pill regular">Stakeholder Management</span>
+  </div>
+  <div class="skill-group-label">Methodology</div>
+  <div class="skill-pills">
+    <span class="skill-pill regular">Requirements Gathering</span>
+    <span class="skill-pill regular">Process Mapping</span>
+    <span class="skill-pill regular">Business Process Documentation</span>
+    <span class="skill-pill regular">Project Lifecycle</span>
+    <span class="skill-pill regular">Agile / Scrum</span>
+    <span class="skill-pill regular">Process Improvement</span>
+  </div>
+  <div class="rule"></div>
+  <div class="copy-label">Languages</div>
+  <div class="three-col">
+    <div class="card">
+      <div class="card-title">English</div>
+      <div class="card-sub">Full Professional Proficiency</div>
+      <p style="font-size:12px;color:var(--slate);">Your entire Masters at Victoria University and your PolicyBazaar client-facing work were conducted in English. State it clearly.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Telugu</div>
+      <div class="card-sub">Native or Bilingual</div>
+      <p style="font-size:12px;color:var(--slate);">Adds completeness and signals cross-cultural communication capability relevant in Melbourne's diverse finance sector.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Hindi</div>
+      <div class="card-sub">Full Professional Proficiency</div>
+      <p style="font-size:12px;color:var(--slate);">Useful across India-linked business operations and client teams, which are common in Melbourne's financial services space.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 08 -->
+<div class="section">
+  <div class="section-num">08</div>
+  <div class="section-title">Featured and Content</div>
+  <div class="rule"></div>
+  <div class="card" style="margin-bottom:28px;">
+    <div class="card-label">Three Pins for Featured</div>
+    <ul class="play-list">
+      <li><strong>Pin 1:</strong> Post 1 once published. It becomes the first thing a visitor reads after your About.</li>
+      <li><strong>Pin 2:</strong> Your Victoria University Master of Business Analytics completion. Add it as a media link or image.</li>
+      <li><strong>Pin 3:</strong> Your IIMBx Advanced Certificate in Data Analytics, or a piece of work you produced at Victoria University.</li>
+    </ul>
+  </div>
+
+  <div class="post-carousel">
+    <div class="post-slides">
+      <div class="post-slide active">
+        <div class="post-card">
+          <div class="post-header">
+            <div class="post-avatar">YL</div>
+            <div>
+              <div class="post-name">Yogendra Lanka</div>
+              <div class="post-tagline">Business Analyst | Master of Business Analytics, Victoria University | Melbourne</div>
+            </div>
+            <div class="post-day-pill">Day 1</div>
+          </div>
+          <div class="post-body">The data was gone and nobody knew how it had ever worked.
+
+The insurer's systems had updated. Our integration had broken. Policies were missing from records, renewals were failing, and when I asked how the original connection had been built, nobody could find a document that explained it.
+
+No runbook. No schema map. Nothing.
+
+I spent 48 hours working backwards through the system, pulling logs, calling the insurer's tech team, building a picture from what the data itself implied had once existed.
+
+By the end of it, the connection was back. But more importantly, we had documentation that hadn't existed before.
+
+That experience taught me something I've carried since: in operational environments, the most valuable thing a business analyst can do is not build the report. It's understand what the report was actually measuring, and what happens to the business when it stops.
+
+What's the most important process you've documented that nobody thought to write down before?</div>
+          <div class="post-footer"><button class="copy-btn">Copy post</button></div>
+        </div>
+      </div>
+      <div class="post-slide">
+        <div class="post-card">
+          <div class="post-header">
+            <div class="post-avatar">YL</div>
+            <div>
+              <div class="post-name">Yogendra Lanka</div>
+              <div class="post-tagline">Business Analyst | Master of Business Analytics, Victoria University | Melbourne</div>
+            </div>
+            <div class="post-day-pill">Day 5</div>
+          </div>
+          <div class="post-body">Most process failures I've seen weren't data problems.
+
+They were communication problems that showed up in the data first.
+
+I spent years sitting between underwriters, finance teams, and sales floors, trying to translate requirements in both directions. The insurers wanted one thing documented. The business had been doing something slightly different. Both sides assumed the other understood what had been agreed.
+
+The mismatch usually surfaced in the reconciliation reports, weeks after the fact.
+
+The fix was never a better dashboard. It was an earlier conversation, documented properly, with both sides in the room.
+
+I think about this a lot when I hear organisations talk about fixing their data quality. Sometimes the data is fine. The process upstream of it isn't.
+
+Where do you see the biggest gap between what gets documented and what actually gets decided?</div>
+          <div class="post-footer"><button class="copy-btn">Copy post</button></div>
+        </div>
+      </div>
+      <div class="post-slide">
+        <div class="post-card">
+          <div class="post-header">
+            <div class="post-avatar">YL</div>
+            <div>
+              <div class="post-name">Yogendra Lanka</div>
+              <div class="post-tagline">Business Analyst | Master of Business Analytics, Victoria University | Melbourne</div>
+            </div>
+            <div class="post-day-pill">Day 10</div>
+          </div>
+          <div class="post-body">Business analyst roles in financial services are shifting faster than the job descriptions suggest.
+
+The ads still ask for requirements gathering and stakeholder management. That work still matters. But the candidates getting interviews in Melbourne right now are being asked what they've done with automated reporting tools, how they work alongside systems that generate their own outputs, and where human judgement still has to sit in the process.
+
+The role is quietly being redefined. Less about building the report. More about knowing what to do with it when the tool has already built it for you.
+
+That shift is real whether or not the job description mentions AI. The organisations moving fastest are the ones where the BA understands the full picture, from the system to the decision.
+
+Are you seeing this in how BA roles are being recruited for in your sector?</div>
+          <div class="post-footer"><button class="copy-btn">Copy post</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="post-nav">
+      <button class="post-nav-btn" id="prevBtn" onclick="changeSlide(-1)" disabled>Previous</button>
+      <div class="post-dots">
+        <div class="post-dot active" id="dot-0"></div>
+        <div class="post-dot" id="dot-1"></div>
+        <div class="post-dot" id="dot-2"></div>
+      </div>
+      <button class="post-nav-btn" id="nextBtn" onclick="changeSlide(1)">Next</button>
+    </div>
+  </div>
+
+  <div class="callout blue" style="margin-top:20px;">Post twice a week after Day 10. Engage with finance and BA posts in Melbourne daily. Two posts a week and daily commenting is everything you need to stay visible.</div>
+</div>
+
+<!-- SECTION 09 -->
+<div class="section">
+  <div class="section-num">09</div>
+  <div class="section-title">Who to Find and What to Say</div>
+  <div class="rule"></div>
+  <div class="card" style="margin-bottom:20px;">
+    <div class="card-label">Connection Note (under 300 characters)</div>
+    <div class="copy-block">Hi [First Name], Melbourne-based BA with a Master of Business Analytics from Victoria Uni and hands-on finance and ops experience. I've been following the work at [Company] and wanted to connect directly rather than just send an application.</div>
+    <div class="card-label" style="margin-top:14px;">LinkedIn Search Formula</div>
+    <div class="copy-block">("Business Analyst" OR "Data Analyst" OR "Analytics Manager") AND ("Lead" OR "Head" OR "Manager") AND [Company] -- filter Location: Greater Melbourne Area</div>
+  </div>
+  <div class="company-card">
+  <div class="company-name">NAB</div>
+  <div class="company-type">Banking, Applied AI &amp; Data</div>
+  <div class="company-roles"><span class="company-role-tag">Business Analyst</span><span class="company-role-tag">Data Analyst</span><span class="company-role-tag">Operations Analyst</span></div>
+  <div class="company-find"><strong>Find:</strong> Data Science Manager, BA Lead, Operations Chapter Lead</div>
+</div><div class="company-card">
+  <div class="company-name">ANZ</div>
+  <div class="company-type">Banking, Analytics &amp; Transformation</div>
+  <div class="company-roles"><span class="company-role-tag">Business Analyst</span><span class="company-role-tag">Data Analyst</span><span class="company-role-tag">Business Intelligence Analyst</span></div>
+  <div class="company-find"><strong>Find:</strong> Head of Data, BA Chapter Lead, Analytics Manager</div>
+</div><div class="company-card">
+  <div class="company-name">Commonwealth Bank</div>
+  <div class="company-type">Banking, Enterprise AI &amp; Data</div>
+  <div class="company-roles"><span class="company-role-tag">Business Analyst</span><span class="company-role-tag">Data Analyst</span><span class="company-role-tag">Product Analyst</span></div>
+  <div class="company-find"><strong>Find:</strong> Data &amp; Analytics Lead, BA Portfolio Manager</div>
+</div><div class="company-card">
+  <div class="company-name">Medibank</div>
+  <div class="company-type">Health Insurance, Data &amp; Analytics</div>
+  <div class="company-roles"><span class="company-role-tag">Business Analyst</span><span class="company-role-tag">Data Analyst</span><span class="company-role-tag">Reporting Analyst</span></div>
+  <div class="company-find"><strong>Find:</strong> Data Science Lead, BA Manager, Analytics Chapter Lead</div>
+</div><div class="company-card">
+  <div class="company-name">AustralianSuper</div>
+  <div class="company-type">Superannuation, Finance &amp; Data</div>
+  <div class="company-roles"><span class="company-role-tag">Business Analyst</span><span class="company-role-tag">Data Analyst</span><span class="company-role-tag">Operations Analyst</span></div>
+  <div class="company-find"><strong>Find:</strong> Data Manager, BA Team Lead, Analytics Lead</div>
+</div><div class="company-card">
+  <div class="company-name">Suncorp</div>
+  <div class="company-type">Insurance and Banking, Operations</div>
+  <div class="company-roles"><span class="company-role-tag">Business Analyst</span><span class="company-role-tag">Data Analyst</span><span class="company-role-tag">Operations Analyst</span></div>
+  <div class="company-find"><strong>Find:</strong> BA Lead, Data Governance Manager, Operations Manager</div>
+</div><div class="company-card">
+  <div class="company-name">MYOB</div>
+  <div class="company-type">Accounting SaaS, Product &amp; Data</div>
+  <div class="company-roles"><span class="company-role-tag">Business Analyst</span><span class="company-role-tag">Operations Analyst</span><span class="company-role-tag">Product Analyst</span></div>
+  <div class="company-find"><strong>Find:</strong> BA Lead, Product Manager (Data), Engineering Manager (Analytics)</div>
+</div><div class="company-card">
+  <div class="company-name">IAG</div>
+  <div class="company-type">Insurance, Data &amp; Digital</div>
+  <div class="company-roles"><span class="company-role-tag">Business Analyst</span><span class="company-role-tag">Data Analyst</span><span class="company-role-tag">Reporting Analyst</span></div>
+  <div class="company-find"><strong>Find:</strong> Analytics Lead, BA Manager, Data Governance Lead</div>
+</div>
+</div>
+
+<!-- SECTION 10 -->
+<div class="section">
+  <div class="section-num">10</div>
+  <div class="section-title">In Order. Don't Jump Ahead.</div>
+  <div class="rule"></div>
+  <div class="checklist-group"><div class="checklist-group-label">Day 1 Foundations</div><div class="checklist-item"><div class="check-box"></div><span>Upload a professional headshot (plain background, face fills 60-70% of frame, business casual)</span></div><div class="checklist-item"><div class="check-box"></div><span>Build a Canva banner (1584x396px): dark background, your name, Business Analyst, Victoria University Melbourne</span></div><div class="checklist-item"><div class="check-box"></div><span>Set a clean custom URL, something like linkedin.com/in/yogendra-lanka</span></div><div class="checklist-item"><div class="check-box"></div><span>Turn on Open to Work (Recruiters Only)</span></div></div><div class="checklist-group"><div class="checklist-group-label">Day 1 to 2 Copy</div><div class="checklist-item"><div class="check-box"></div><span>Replace your headline with the primary headline from Section 03</span></div><div class="checklist-item"><div class="check-box"></div><span>Paste the full About section from Section 04</span></div><div class="checklist-item"><div class="check-box"></div><span>Update the PolicyBazaar experience entry with the new bullets from Section 05</span></div><div class="checklist-item"><div class="check-box"></div><span>Add a current casual role entry to close the 2022 gap (see the amber note in Section 05)</span></div><div class="checklist-item"><div class="check-box"></div><span>Update your Master of Business Analytics description to match Section 06</span></div><div class="checklist-item"><div class="check-box"></div><span>Correct the MBA end date to November 2025 (currently showing 2024 on LinkedIn)</span></div></div><div class="checklist-group"><div class="checklist-group-label">Day 1 Content</div><div class="checklist-item"><div class="check-box"></div><span>Pin your Top 5 skills in order: Business Analysis, SQL, Data Analysis and Reporting, Microsoft Excel, Process Mapping</span></div><div class="checklist-item"><div class="check-box"></div><span>Add the full skills list from Section 07</span></div><div class="checklist-item"><div class="check-box"></div><span>Add three language cards: English, Telugu, Hindi</span></div><div class="checklist-item"><div class="check-box"></div><span>Add Advanced Certificate in Data Analytics to Certifications (with IIMBx noted)</span></div></div><div class="checklist-group"><div class="checklist-group-label">Day 3 Outreach</div><div class="checklist-item"><div class="check-box"></div><span>Publish Post 1 (Day 1 content plan)</span></div><div class="checklist-item"><div class="check-box"></div><span>Pin Post 1 to Featured</span></div><div class="checklist-item"><div class="check-box"></div><span>Add your Master of Business Analytics credential or Victoria University link to Featured</span></div><div class="checklist-item"><div class="check-box"></div><span>Send 8-10 connection requests using the note from Section 09</span></div><div class="checklist-item"><div class="check-box"></div><span>Connect with 3-4 Melbourne BA and finance recruitment agencies</span></div></div><div class="checklist-group"><div class="checklist-group-label">Day 5 and Day 10</div><div class="checklist-item"><div class="check-box"></div><span>Publish Post 2 (Day 5)</span></div><div class="checklist-item"><div class="check-box"></div><span>Publish Post 3 (Day 10)</span></div><div class="checklist-item"><div class="check-box"></div><span>Send recommendation request to your PolicyBazaar manager or team lead</span></div><div class="checklist-item"><div class="check-box"></div><span>Send recommendation request to a Victoria University supervisor or classmate</span></div><div class="checklist-item"><div class="check-box"></div><span>Check your profile SSI score in LinkedIn analytics</span></div></div>
+  <div class="callout blue">Once this profile is done, a Melbourne recruiter searching "Business Analyst, Victoria University, Excel, SQL, Melbourne, full work rights" finds someone with real B2C enterprise experience, a local degree, a specific and verifiable proof point, and clear documentation of why they can work here. The applications that have been returning silence will start returning replies. Your visa gives you until April 2028. A rebuilt profile plus direct outreach is what makes the next 12 months count.</div>
+
+  <div class="rule"></div>
+  <div class="card-label">Recommendations</div>
+  <div class="rec-grid">
+    <div class="card">
+      <div class="card-title">Priority 1 -- PolicyBazaar Manager or Team Lead</div>
+      <div class="card-sub">Three and a half years of enterprise delivery under one person. Ask the lead who saw the reconciliation work and the integration recovery closest.</div>
+      <div class="copy-label">Request to send</div>
+      <div class="copy-block">Hi [Name], I hope you're well. I've finished my Master of Business Analytics in Melbourne and I'm applying for BA and Data Analyst roles here. Would you be open to writing a short LinkedIn recommendation about our time at PolicyBazaar? A few lines on the analysis and reconciliation work, and how I operated in the team, would carry real weight. Happy to send some bullet points to make it quick. Thank you.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Priority 2 -- Victoria University Supervisor or Classmate</div>
+      <div class="card-sub">A local Australian voice vouching for Australian study. This closes the credibility gap international candidates most need to close.</div>
+      <div class="copy-label">Request to send</div>
+      <div class="copy-block">Hi [Name], I really valued our time together at Victoria University. I'm now applying for Business Analyst roles in Melbourne and a recommendation from you as a local reference would help a lot. Even a few lines on how I worked through the coursework or the capstone would make a difference. I can share some prompts if that's easier. Thanks so much.</div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+let current = 0;
+const slides = document.querySelectorAll('.post-slide');
+const dots = document.querySelectorAll('.post-dot');
+const total = slides.length;
+function changeSlide(dir) {
+  slides[current].classList.remove('active');
+  dots[current].classList.remove('active');
+  current = Math.max(0, Math.min(total - 1, current + dir));
+  slides[current].classList.add('active');
+  dots[current].classList.add('active');
+  document.getElementById('prevBtn').disabled = current === 0;
+  document.getElementById('nextBtn').disabled = current === total - 1;
+}
+document.querySelectorAll('.copy-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const body = btn.closest('.post-card').querySelector('.post-body');
+    navigator.clipboard.writeText(body.innerText).then(() => {
+      btn.textContent = 'Copied';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = 'Copy post'; btn.classList.remove('copied'); }, 2000);
+    });
+  });
+});
+</script>
+</body>
+</html>
